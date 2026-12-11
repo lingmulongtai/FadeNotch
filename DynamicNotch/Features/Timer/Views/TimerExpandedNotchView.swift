@@ -114,7 +114,7 @@ private struct TimerExpandedNotchViewInternal<VM: ObservableObject>: View {
             .font(.system(size: hours > 0 ? 26 : 36, weight: .light))
             .monospacedDigit()
             .foregroundStyle(Color.orange)
-            .contentTransition(.numericText(countsDown: false))
+            .contentTransition(.numericText(countsDown: true))
             .animation(.snappy(duration: 0.3), value: seconds)
     }
     

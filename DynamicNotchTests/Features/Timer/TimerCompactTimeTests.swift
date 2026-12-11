@@ -48,8 +48,8 @@ final class TimerCompactTimeTests: XCTestCase {
         let minimum = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "LSMinimumSystemVersion") as? String)
         XCTAssertEqual(
             minimum.compare("15.0", options: .numeric),
-            .orderedAscending,
-            "SwiftUI reverses numericText(countsDown:) below a macOS 15 deployment target. Pass countsDown: true in TimerExpandedNotchView once the app targets macOS 15 or later."
+            .orderedDescending,
+            "SwiftUI reverses numericText(countsDown:) below a macOS 15 deployment target. TimerExpandedNotchView passes countsDown: true, which is only right on macOS 15 or later."
         )
     }
 
