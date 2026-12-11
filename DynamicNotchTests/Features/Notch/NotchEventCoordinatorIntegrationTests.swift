@@ -25,48 +25,9 @@ final class NotchEventCoordinatorIntegrationTests: XCTestCase {
         XCTAssertNil(state.temporaryNotificationContent)
     }
 
-    func testFocusOffReplacesFocusLiveActivityWithTemporaryNotification() async {
-        let context = makeContext(focusOnAutoHideEnabled: false)
-
-        context.coordinator.handleFocusEvent(.FocusOn(.doNotDisturb))
-
-        await assertEventually {
-            await MainActor.run { context.notchViewModel.notchModel.liveActivityContent?.id == NotchContentRegistry.Focus.active.id }
-        }
-
-        context.coordinator.handleFocusEvent(.FocusOff(.doNotDisturb))
-
-        await assertEventually {
-            await MainActor.run {
-                context.notchViewModel.notchModel.liveActivityContent == nil &&
-                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Focus.inactive.id
-            }
-        }
-    }
-
-    func testSleepFocusOnAndOffLiveActivityDismissal() async {
-        let context = makeContext(focusOnAutoHideEnabled: false)
-
-        context.coordinator.handleFocusEvent(.FocusOn(.sleep))
-
-        await assertEventually {
-            await MainActor.run { context.notchViewModel.notchModel.liveActivityContent?.id == NotchContentRegistry.Focus.active.id }
-        }
-
-        context.coordinator.handleFocusEvent(.FocusOff(.sleep))
-
-        await assertEventually {
-            await MainActor.run {
-                context.notchViewModel.notchModel.liveActivityContent == nil &&
-                context.notchViewModel.notchModel.temporaryNotificationContent?.id == NotchContentRegistry.Focus.inactive.id
-            }
-        }
-    }
-
     func testFocusOnWithAutoHideShowsTemporaryNotificationAndDismisses() async {
         let context = makeContext(
-            temporaryActivityDurationScale: 0.2,
-            focusOnAutoHideEnabled: true
+            temporaryActivityDurationScale: 0.2
         )
 
         context.coordinator.handleFocusEvent(.FocusOn(.sleep))
@@ -81,28 +42,6 @@ final class NotchEventCoordinatorIntegrationTests: XCTestCase {
         await assertEventually(timeout: 1.5) {
             await MainActor.run {
                 context.notchViewModel.notchModel.temporaryNotificationContent == nil &&
-                context.notchViewModel.notchModel.liveActivityContent == nil
-            }
-        }
-    }
-
-    func testTogglingFocusAutoHideHidesExistingLiveActivity() async {
-        let context = makeContext(focusOnAutoHideEnabled: false)
-
-        context.coordinator.handleFocusEvent(.FocusOn(.sleep))
-
-        await assertEventually {
-            await MainActor.run {
-                context.notchViewModel.notchModel.liveActivityContent?.id == NotchContentRegistry.Focus.active.id
-            }
-        }
-
-        await MainActor.run {
-            context.settingsViewModel.connectivity.isFocusOnAutoHideEnabled = true
-        }
-
-        await assertEventually {
-            await MainActor.run {
                 context.notchViewModel.notchModel.liveActivityContent == nil
             }
         }
@@ -789,7 +728,6 @@ private extension NotchEventCoordinatorIntegrationTests {
         dragAndDropActivityMode: DragAndDropActivityMode = .airDrop,
         trayLiveActivityEnabled: Bool = true,
         noInternetTemporaryActivityEnabled: Bool = true,
-        focusOnAutoHideEnabled: Bool = true,
         vpnLiveActivityEnabled: Bool = true,
         wifiEventDelay: TimeInterval = 0.01
     ) -> TestContext {
@@ -804,7 +742,6 @@ private extension NotchEventCoordinatorIntegrationTests {
         UserDefaults.standard.set(true, forKey: "settings.live.hotspot")
         UserDefaults.standard.set(vpnLiveActivityEnabled, forKey: "settings.live.vpn")
         UserDefaults.standard.set(true, forKey: "settings.live.focus")
-        UserDefaults.standard.set(focusOnAutoHideEnabled, forKey: "settings.live.focus.autoHide")
         UserDefaults.standard.set(true, forKey: "settings.live.nowPlaying")
         UserDefaults.standard.set(nowPlayingPauseHideTimerEnabled, forKey: "settings.nowPlaying.pauseHideTimerEnabled")
         UserDefaults.standard.set(nowPlayingPauseHideDelay, forKey: "settings.nowPlaying.pauseHideDelay")
