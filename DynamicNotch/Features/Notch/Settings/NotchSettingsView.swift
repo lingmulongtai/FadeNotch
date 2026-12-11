@@ -13,6 +13,7 @@ struct NotchSettingsView: View {
 
     var body: some View {
         SettingsPageScrollView {
+            NotchGlassSettingsCard(applicationSettings: applicationSettings)
             appearanceCard
             gesturesCard
             otherSettings
