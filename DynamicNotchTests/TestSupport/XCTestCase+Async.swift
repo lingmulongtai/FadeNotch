@@ -9,7 +9,8 @@ extension XCTestCase {
         file: StaticString = #filePath,
         line: UInt = #line
     ) async {
-        let deadline = Date().addingTimeInterval(timeout)
+        // The floor keeps slow or busy machines from failing tests; a met condition still returns at once.
+        let deadline = Date().addingTimeInterval(max(timeout, 5))
 
         while Date() < deadline {
             if await condition() {

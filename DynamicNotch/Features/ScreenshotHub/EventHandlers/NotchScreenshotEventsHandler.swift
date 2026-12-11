@@ -95,6 +95,9 @@ final class NotchScreenshotEventsHandler {
     }
     
     private func setupCaptureMonitoring() {
+        // Monitoring reads the Desktop and changes system screenshot settings, so keep it out of the test host.
+        guard !AppEnvironment.isRunningUnitTests else { return }
+
         let isCaptureMonitoringNeeded = settingsViewModel.screenRecording.isScreenshotActivityEnabled ||
             settingsViewModel.isLiveActivityEnabled(.screenRecording)
         if isCaptureMonitoringNeeded {
