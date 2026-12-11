@@ -1,7 +1,6 @@
 ### 📝 Description
 <!-- 
-EN: Briefly describe what changes were made, why, and link relevant issues (e.g. Closes #123).
-RU: Кратко опишите, что было сделано, зачем, и прикрепите связанные задачи (например, Closes #123).
+Briefly describe what changes were made, why, and link relevant issues (e.g. Closes #123).
 -->
 
 ---
@@ -25,7 +24,7 @@ RU: Кратко опишите, что было сделано, зачем, и 
 - [ ] **No regressions:** Neighboring features and existing flows continue to work properly.
 
 #### 3. Code Integrity & Performance
-- [ ] **Battery & CPU conscious:** DynamicNotch is a background menu/notch app. Changes introduce NO tight loops, busy-waiting, redundant timers, or excessive background polling.
+- [ ] **Battery & CPU conscious:** FadeNotch is a background menu/notch app. Changes introduce NO tight loops, busy-waiting, redundant timers, or excessive background polling.
 - [ ] **Memory & Concurrency:** No retain cycles or memory leaks (proper `[weak self]` in closures and Combine/Notification pipelines). UI updates are guaranteed on `@MainActor`.
 - [ ] **Zero unnecessary dependencies:** New external packages/frameworks are avoided unless strictly justified and discussed beforehand.
 

@@ -16,9 +16,7 @@ If you are testing a local or modified build, please verify the issue against th
 
 Please do not open a public GitHub issue for suspected security vulnerabilities.
 
-Instead, send a report to **evgeniy.petrukovich@icloud.com** with the subject line:
-
-`DynamicNotch Security Report`
+Instead, use [private vulnerability reporting](https://github.com/lingmulongtai/FadeNotch/security/advisories/new). If the problem also exists in the original app, please tell [DynamicNotch](https://github.com/jackson-storm/DynamicNotch/security) as well.
 
 Please include:
 
@@ -29,7 +27,7 @@ Please include:
 - The possible impact you identified
 - Any logs, screenshots, or crash details that help reproduce the problem
 
-Reports may be submitted in English or Russian.
+Reports may be submitted in English or Japanese.
 
 ## What to Expect
 

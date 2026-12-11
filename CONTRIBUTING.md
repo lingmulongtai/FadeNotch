@@ -1,8 +1,8 @@
-# Contributing to DynamicNotch
+# Contributing to FadeNotch
 
 First off, thank you for taking the time to contribute! 🎉
 
-DynamicNotch is built with the goal of bringing a smooth, native, and highly polished iOS-style Dynamic Island experience to macOS. Contributions from the community help make the app more reliable, feature-rich, and accessible to everyone.
+FadeNotch is built with the goal of bringing a smooth, native, and highly polished iOS-style Dynamic Island experience to macOS. Contributions from the community help make the app more reliable, feature-rich, and accessible to everyone.
 
 Please read through these guidelines to understand how you can help this project grow.
 
@@ -32,27 +32,27 @@ By participating in this project, you agree to maintain a respectful, welcoming,
 
 ### Reporting Bugs
 
-If you find a bug, please check the [Issues](https://github.com/jackson-storm/DynamicNotch/issues) list first to see if it has already been reported. If not, feel free to open a new issue.
+If you find a bug, please check the [Issues](https://github.com/lingmulongtai/FadeNotch/issues) list first to see if it has already been reported. If not, feel free to open a new issue.
 
 When reporting a bug, please include:
-1. **macOS Version** (e.g., macOS 14.6) and **Mac model** (e.g., MacBook Pro M3 Max).
+1. **macOS Version** (e.g., macOS 26) and **Mac model** (e.g., MacBook Pro M3 Max).
 2. **App Version** (e.g., latest GitHub release or a custom build).
 3. **Clear steps to reproduce** the issue.
 4. **Expected behavior** vs. **actual behavior**.
 5. **Console logs, screenshots, or screen recordings** showing the bug.
 
-*Note: For security vulnerabilities, please refer to our [Security Policy](SECURITY.md) and email us directly rather than opening a public issue.*
+*Note: For security vulnerabilities, please follow the [Security Policy](SECURITY.md) rather than opening a public issue.*
 
 ### Suggesting Enhancements
 
-We are always looking for ways to improve the animations, layouts, and feature support of DynamicNotch! If you have an idea:
+We are always looking for ways to improve the animations, layouts, and feature support of FadeNotch! If you have an idea:
 - Explain the behavior you want to see.
 - Provide mockup designs or link to reference materials (like iOS Dynamic Island behaviors).
 - Open an issue with the tag `enhancement`.
 
 ### Localizations and Translations
 
-DynamicNotch supports multiple languages (English, Russian, Spanish, Simplified Chinese, etc.). If you want to:
+FadeNotch supports multiple languages (English, Japanese, Spanish, Simplified Chinese, etc.). If you want to:
 - Add translations for an existing language.
 - Support a new language.
 
@@ -69,17 +69,17 @@ If you'd like to fix a bug or add a feature:
 
 ## Development Setup
 
-To build and run DynamicNotch locally, you will need:
-- A Mac running **macOS 14.6** or later.
-- **Xcode 15.0** or later.
+To build and run FadeNotch locally, you will need:
+- A Mac running **macOS 26** or later.
+- **Xcode 26** or later.
 - Basic knowledge of Swift, SwiftUI, and AppKit.
 
 ### Steps to Run:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/jackson-storm/DynamicNotch.git
-   cd DynamicNotch
+   git clone https://github.com/lingmulongtai/FadeNotch.git
+   cd FadeNotch
    ```
 2. **Open the project in Xcode:**
    ```bash
@@ -93,7 +93,7 @@ To build and run DynamicNotch locally, you will need:
 
 ## Project Architecture
 
-DynamicNotch uses a modular, features-based architecture. This separation makes it easy to add, modify, or disable specific notch modules.
+FadeNotch uses a modular, features-based architecture. This separation makes it easy to add, modify, or disable specific notch modules.
 
 ```
 DynamicNotch/
@@ -129,7 +129,7 @@ To keep the codebase maintainable and clean, please adhere to these rules:
    - If writing a new feature, place it in `DynamicNotch/Features/[FeatureName]`.
    - Follow the MVVM architecture: keep Views declarative and delegate state and event handling to ViewModels.
 4. **Battery & Performance Consciousness**:
-   - DynamicNotch is a background overlay app. Avoid high-frequency polling, tight timer loops, or heavy background computations.
+   - FadeNotch is a background overlay app. Avoid high-frequency polling, tight timer loops, or heavy background computations.
    - Guard against memory leaks: ensure subscriptions and notification observers use `[weak self]` where appropriate.
    - Ensure UI updates execute on the `@MainActor`.
 5. **Zero Unnecessary Dependencies**:
@@ -144,7 +144,7 @@ To keep the codebase maintainable and clean, please adhere to these rules:
 
 ## Testing
 
-DynamicNotch has a test suite located in the `DynamicNotchTests` folder.
+FadeNotch has a test suite located in the `DynamicNotchTests` folder.
 
 - **Running Tests:** Press `Cmd + U` in Xcode to run all unit tests.
 - **Adding Tests:** When adding new features or resolving bugs, please add corresponding tests in `DynamicNotchTests/Features/[FeatureName]` to prevent future regressions.
@@ -163,4 +163,4 @@ Before submitting your pull request, please make sure:
 - [ ] Code follows project formatting and Swift conventions (no leftover `print()`, clean commits).
 - [ ] You have included screenshots or screen recordings for UI changes.
 
-Thank you for contributing to DynamicNotch! 🚀
+Thank you for contributing to FadeNotch! 🚀
