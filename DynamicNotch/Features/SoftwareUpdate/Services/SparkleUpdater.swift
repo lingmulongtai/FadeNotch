@@ -12,8 +12,8 @@ internal import AppKit
 final class AppUpdater: ObservableObject {
     static let shared = AppUpdater()
     
-    static let websiteDownloadURL = URL(string: "https://dynamicnotch.org/#download")!
-    private static let githubTagsURL = URL(string: "https://api.github.com/repos/jackson-storm/DynamicNotch/tags")!
+    static let websiteDownloadURL = URL(string: "https://github.com/lingmulongtai/FadeNotch/releases/latest")!
+    private static let latestReleaseURL = URL(string: "https://api.github.com/repos/lingmulongtai/FadeNotch/releases/latest")!
     
     private enum StorageKeys {
         static let automaticallyChecksForUpdates = "automaticallyChecksForUpdates"
@@ -128,9 +128,9 @@ final class AppUpdater: ObservableObject {
     private func performCheck(completion: @escaping @Sendable (Result<String?, Error>) -> Void) {
         currentTask?.cancel()
         
-        var request = URLRequest(url: Self.githubTagsURL)
+        var request = URLRequest(url: Self.latestReleaseURL)
         request.httpMethod = "GET"
-        request.setValue("DynamicNotch-App", forHTTPHeaderField: "User-Agent")
+        request.setValue("FadeNotch-App", forHTTPHeaderField: "User-Agent")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.timeoutInterval = 15.0
         
@@ -154,15 +154,14 @@ final class AppUpdater: ObservableObject {
             }
             
             do {
-                let tags = try JSONDecoder().decode([GitHubTag].self, from: data)
-                let latestTag = tags.first?.name
+                let latestTag = try JSONDecoder().decode(GitHubRelease.self, from: data).tagName
                 let currentVersion = self?.currentAppVersion ?? "1.0.0"
                 
                 let isNewer = self?.compareVersions(latest: latestTag, current: currentVersion) ?? false
                 
                 DispatchQueue.main.async {
-                    if isNewer, let tag = latestTag {
-                        let cleanVersion = tag.hasPrefix("v") || tag.hasPrefix("V") ? String(tag.dropFirst()) : tag
+                    if isNewer {
+                        let cleanVersion = latestTag.hasPrefix("v") || latestTag.hasPrefix("V") ? String(latestTag.dropFirst()) : latestTag
                         completion(.success(cleanVersion))
                     } else {
                         completion(.success(nil))
@@ -211,7 +210,7 @@ final class AppUpdater: ObservableObject {
         let alert = NSAlert()
         alert.messageText = NSLocalizedString("update.upToDate.title", value: "You're up to date!", comment: "")
         alert.informativeText = String(
-            format: NSLocalizedString("update.upToDate.message", value: "DynamicNotch %@ is currently the latest version.", comment: ""),
+            format: NSLocalizedString("update.upToDate.message", value: "FadeNotch %@ is currently the latest version.", comment: ""),
             currentAppVersion
         )
         alert.alertStyle = .informational
@@ -232,6 +231,10 @@ final class AppUpdater: ObservableObject {
 // Compatibility typealias so existing references continue to work seamlessly
 typealias SparkleUpdater = AppUpdater
 
-private struct GitHubTag: Decodable {
-    let name: String
+private struct GitHubRelease: Decodable {
+    let tagName: String
+
+    enum CodingKeys: String, CodingKey {
+        case tagName = "tag_name"
+    }
 }
