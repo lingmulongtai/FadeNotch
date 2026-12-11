@@ -9,6 +9,11 @@ enum GeneralSettingsStorage {
         static let menuBarIcon = "isMenuBarIconVisible"
         static let notchStrokeEnabled = "isShowNotchStrokeEnabled"
         static let notchStrokeOpacity = "notchStrokeOpacity"
+        static let notchGlassEnabled = "settings.notch.glass.enabled"
+        static let notchGlassStyle = "settings.notch.glass.style"
+        static let notchGlassTint = "settings.notch.glass.tint"
+        static let notchGlassFadeLength = "settings.notch.glass.fadeLength"
+        static let notchGlassContentShadow = "settings.notch.glass.contentShadow"
         static let displayLocation = "displayLocation"
         static let preferredDisplayUUID = "settings.general.display.preferred.uuid"
         static let preferredDisplayName = "settings.general.display.preferred.name"
@@ -133,6 +138,11 @@ enum GeneralSettingsStorage {
         Keys.menuBarIcon: true,
         Keys.notchStrokeEnabled: true,
         Keys.notchStrokeOpacity: 0.6,
+        Keys.notchGlassEnabled: true,
+        Keys.notchGlassStyle: NotchGlassStyle.clear.rawValue,
+        Keys.notchGlassTint: 0.0,
+        Keys.notchGlassFadeLength: 1.0,
+        Keys.notchGlassContentShadow: 0.45,
         Keys.displayLocation: NotchDisplayLocation.main.rawValue,
         Keys.preferredDisplayUUID: "",
         Keys.preferredDisplayName: "",

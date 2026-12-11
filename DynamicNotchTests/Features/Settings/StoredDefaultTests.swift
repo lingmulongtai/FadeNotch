@@ -176,6 +176,26 @@ final class StoredDefaultTests: XCTestCase {
         XCTAssertEqual(testDefaults.string(forKey: GeneralSettingsStorage.Keys.appearanceMode), SettingsAppearanceMode.dark.rawValue)
     }
 
+    func testNotchGlassSettingsDefaultsClampingAndReset() {
+        let store = ApplicationSettingsStore(defaults: testDefaults)
+        XCTAssertEqual(store.notchGlassAppearance, NotchGlassAppearance())
+
+        store.notchGlassStyle = .frosted
+        store.notchGlassTint = 2
+        store.notchGlassFadeLength = 0
+        store.notchGlassContentShadow = -1
+        XCTAssertEqual(
+            store.notchGlassAppearance,
+            NotchGlassAppearance(style: .frosted, tint: 1, fadeLength: 0.5, contentShadow: 0)
+        )
+
+        store.isNotchGlassEnabled = false
+        XCTAssertNil(store.notchGlassAppearance)
+
+        store.resetNotch()
+        XCTAssertEqual(store.notchGlassAppearance, NotchGlassAppearance())
+    }
+
     func testConnectivitySettingsStoreDefaults() {
         let store = ConnectivitySettingsStore(defaults: testDefaults)
 

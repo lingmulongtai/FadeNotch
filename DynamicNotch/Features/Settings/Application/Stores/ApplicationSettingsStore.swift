@@ -8,6 +8,7 @@ extension NotchDisplayLocation: StoredSettingValue {}
 extension DynamicNotchLanguage: StoredSettingValue {}
 extension NotchExpandInteraction: StoredSettingValue {}
 extension NotchCollapseInteraction: StoredSettingValue {}
+extension NotchGlassStyle: StoredSettingValue {}
 
 @MainActor
 final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding {
@@ -69,6 +70,44 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
             persist(notchStrokeOpacity, for: GeneralSettingsStorage.Keys.notchStrokeOpacity)
             notchSizeEvent.send(.strokeOpacity)
         }
+    }
+
+    @StoredDefault(key: GeneralSettingsStorage.Keys.notchGlassEnabled, defaultValue: true)
+    var isNotchGlassEnabled: Bool
+
+    @StoredDefault(key: GeneralSettingsStorage.Keys.notchGlassStyle, defaultValue: .clear)
+    var notchGlassStyle: NotchGlassStyle
+
+    @StoredDefault(
+        key: GeneralSettingsStorage.Keys.notchGlassTint,
+        defaultValue: 0,
+        transform: { NotchGlassAppearance.clamp($0, to: NotchGlassAppearance.tintRange) }
+    )
+    var notchGlassTint: Double
+
+    @StoredDefault(
+        key: GeneralSettingsStorage.Keys.notchGlassFadeLength,
+        defaultValue: 1,
+        transform: { NotchGlassAppearance.clamp($0, to: NotchGlassAppearance.fadeLengthRange) }
+    )
+    var notchGlassFadeLength: Double
+
+    @StoredDefault(
+        key: GeneralSettingsStorage.Keys.notchGlassContentShadow,
+        defaultValue: 0.45,
+        transform: { NotchGlassAppearance.clamp($0, to: NotchGlassAppearance.contentShadowRange) }
+    )
+    var notchGlassContentShadow: Double
+
+    /// `nil` keeps the notch solid black.
+    var notchGlassAppearance: NotchGlassAppearance? {
+        guard isNotchGlassEnabled else { return nil }
+        return NotchGlassAppearance(
+            style: notchGlassStyle,
+            tint: notchGlassTint,
+            fadeLength: notchGlassFadeLength,
+            contentShadow: notchGlassContentShadow
+        )
     }
 
     @Published var displayLocation: NotchDisplayLocation {
@@ -292,6 +331,11 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
             defaultInt(for: GeneralSettingsStorage.Keys.notchSizeTemporaryActivityDuration)
         )
         notchStrokeOpacity = defaultDouble(for: GeneralSettingsStorage.Keys.notchStrokeOpacity)
+        isNotchGlassEnabled = defaultBool(for: GeneralSettingsStorage.Keys.notchGlassEnabled)
+        notchGlassStyle = NotchGlassStyle(rawValue: defaultString(for: GeneralSettingsStorage.Keys.notchGlassStyle)) ?? .clear
+        notchGlassTint = defaultDouble(for: GeneralSettingsStorage.Keys.notchGlassTint)
+        notchGlassFadeLength = defaultDouble(for: GeneralSettingsStorage.Keys.notchGlassFadeLength)
+        notchGlassContentShadow = defaultDouble(for: GeneralSettingsStorage.Keys.notchGlassContentShadow)
         notchWidth = defaultInt(for: GeneralSettingsStorage.Keys.notchWidth)
         notchHeight = defaultInt(for: GeneralSettingsStorage.Keys.notchHeight)
     }
