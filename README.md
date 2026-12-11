@@ -6,7 +6,7 @@
 
 <p align="center">
   A live notch for macOS that opens into clear glass, fading from the black of the notch.<br />
-  <a href="README.ja.md">日本語</a> · <a href="https://github.com/lingmulongtai/FadeNotch/releases/latest">Download</a>
+  <a href="README.ja.md">日本語</a> · <a href="https://github.com/lingmulongtai/FadeNotch/releases">Download</a>
 </p>
 
 FadeNotch is a fork of [DynamicNotch](https://github.com/jackson-storm/DynamicNotch) by jackson-storm. It keeps DynamicNotch's features and changes how the open notch looks: solid black at the top, where it meets the real notch, and refractive Liquid Glass toward the bottom.
@@ -37,7 +37,7 @@ macOS 26 or later.
 
 ## Install
 
-1. Download the DMG from [Releases](https://github.com/lingmulongtai/FadeNotch/releases/latest) and drag FadeNotch to Applications.
+1. Download the DMG from [Releases](https://github.com/lingmulongtai/FadeNotch/releases) and drag FadeNotch to Applications.
 2. Open it once. macOS blocks it, because the app is not signed with an Apple Developer ID or notarized.
 3. Go to System Settings → Privacy & Security and click **Open Anyway**.
 4. Quit DynamicNotch if it is running.

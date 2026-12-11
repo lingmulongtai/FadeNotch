@@ -6,7 +6,7 @@
 
 <p align="center">
   ノッチの黒から透明なガラスへ溶けていく、macOS用のライブノッチ。<br />
-  <a href="README.md">English</a> · <a href="https://github.com/lingmulongtai/FadeNotch/releases/latest">ダウンロード</a>
+  <a href="README.md">English</a> · <a href="https://github.com/lingmulongtai/FadeNotch/releases">ダウンロード</a>
 </p>
 
 FadeNotchは、jackson-storm氏の[DynamicNotch](https://github.com/jackson-storm/DynamicNotch)のフォークです。機能はDynamicNotchのまま、開いたノッチの見た目を変えています。本物のノッチにつながる上端は真っ黒で、下へいくほど屈折するLiquid Glassになります。
@@ -37,7 +37,7 @@ macOS 26以降。
 
 ## インストール
 
-1. [Releases](https://github.com/lingmulongtai/FadeNotch/releases/latest)からDMGをダウンロードし、FadeNotchを「アプリケーション」へドラッグします。
+1. [Releases](https://github.com/lingmulongtai/FadeNotch/releases)からDMGをダウンロードし、FadeNotchを「アプリケーション」へドラッグします。
 2. 一度開きます。Apple Developer IDの署名と公証がないため、macOSにブロックされます。
 3. システム設定 →「プライバシーとセキュリティ」で**「このまま開く」**を押します。
 4. DynamicNotchが起動していれば終了します。
