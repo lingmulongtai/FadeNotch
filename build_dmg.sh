@@ -9,7 +9,8 @@ CONFIGURATION="${CONFIGURATION:-Release}"
 DESTINATION="${DESTINATION:-platform=macOS}"
 DERIVED_DATA_PATH="${DERIVED_DATA_PATH:-$ROOT_DIR/build/DerivedData}"
 CLONED_SOURCE_PACKAGES_PATH="${CLONED_SOURCE_PACKAGES_PATH:-}"
-CODE_SIGNING_ALLOWED="${CODE_SIGNING_ALLOWED:-NO}"
+# Ad-hoc by default: an unsealed bundle is reported as damaged after download.
+CODE_SIGN_IDENTITY="${CODE_SIGN_IDENTITY:--}"
 
 APP_NAME="${APP_NAME:-FadeNotch.app}"
 VOLUME_NAME="${VOLUME_NAME:-FadeNotch}"
@@ -48,7 +49,7 @@ if [[ -n "$CLONED_SOURCE_PACKAGES_PATH" ]]; then
     -destination "$DESTINATION" \
     -derivedDataPath "$DERIVED_DATA_PATH" \
     -clonedSourcePackagesDirPath "$CLONED_SOURCE_PACKAGES_PATH" \
-    CODE_SIGNING_ALLOWED="$CODE_SIGNING_ALLOWED" \
+    CODE_SIGN_STYLE=Manual CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO CODE_SIGN_IDENTITY="$CODE_SIGN_IDENTITY" \
     build
 else
   xcodebuild \
@@ -57,7 +58,7 @@ else
     -configuration "$CONFIGURATION" \
     -destination "$DESTINATION" \
     -derivedDataPath "$DERIVED_DATA_PATH" \
-    CODE_SIGNING_ALLOWED="$CODE_SIGNING_ALLOWED" \
+    CODE_SIGN_STYLE=Manual CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO CODE_SIGN_IDENTITY="$CODE_SIGN_IDENTITY" \
     build
 fi
 
@@ -65,6 +66,8 @@ if [[ ! -d "$APP_PATH" ]]; then
   echo "Build finished, but app was not found at: $APP_PATH" >&2
   exit 1
 fi
+
+codesign --verify --deep --strict "$APP_PATH"
 
 echo "Staging DMG contents..."
 ditto "$APP_PATH" "$STAGING_DIR/$APP_NAME"

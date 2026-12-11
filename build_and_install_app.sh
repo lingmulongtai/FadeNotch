@@ -37,7 +37,7 @@ if [[ -n "$CLONED_SOURCE_PACKAGES_PATH" ]]; then
     -destination "$DESTINATION" \
     -derivedDataPath "$DERIVED_DATA_PATH" \
     -clonedSourcePackagesDirPath "$CLONED_SOURCE_PACKAGES_PATH" \
-    CODE_SIGNING_ALLOWED=NO \
+    CODE_SIGN_STYLE=Manual CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO CODE_SIGN_IDENTITY=- \
     build
 else
   xcodebuild \
@@ -46,7 +46,7 @@ else
     -configuration "$CONFIGURATION" \
     -destination "$DESTINATION" \
     -derivedDataPath "$DERIVED_DATA_PATH" \
-    CODE_SIGNING_ALLOWED=NO \
+    CODE_SIGN_STYLE=Manual CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO CODE_SIGN_IDENTITY=- \
     build
 fi
 
