@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "E2EF78502EDDB60E00F96D1E"
-               BuildableName = "DynamicNotch.app"
+               BuildableName = "FadeNotch.app"
                BlueprintName = "DynamicNotch"
                ReferencedContainer = "container:DynamicNotch.xcodeproj">
             </BuildableReference>
@@ -56,7 +56,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E2EF78502EDDB60E00F96D1E"
-            BuildableName = "DynamicNotch.app"
+            BuildableName = "FadeNotch.app"
             BlueprintName = "DynamicNotch"
             ReferencedContainer = "container:DynamicNotch.xcodeproj">
          </BuildableReference>
@@ -73,7 +73,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "E2EF78502EDDB60E00F96D1E"
-            BuildableName = "DynamicNotch.app"
+            BuildableName = "FadeNotch.app"
             BlueprintName = "DynamicNotch"
             ReferencedContainer = "container:DynamicNotch.xcodeproj">
          </BuildableReference>
