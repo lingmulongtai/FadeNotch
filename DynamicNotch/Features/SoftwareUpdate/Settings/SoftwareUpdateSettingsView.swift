@@ -25,7 +25,7 @@ struct SoftwareUpdateSettingsView: View {
     private var versionCard: some View {
         SettingsCard {
             SettingsButtonRow(
-                title: "DynamicNotch",
+                title: "FadeNotch",
                 description: "Version \(currentVersion)",
                 imageName: "simplifiedLogo",
                 iconSize: 30,

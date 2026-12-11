@@ -83,7 +83,6 @@ struct AboutAppSettingsView: View {
             headerCard
             softwareUpdateCard
             socialLinksCard
-            contactMeCard
         }
     }
     
@@ -101,7 +100,7 @@ struct AboutAppSettingsView: View {
                 .padding(.top, 20)
             
             VStack(spacing: 8) {
-                Text("DynamicNotch")
+                Text("FadeNotch")
                     .font(.system(size: 20, weight: .bold))
                 
                 Text("settings.about.description")
@@ -142,50 +141,24 @@ struct AboutAppSettingsView: View {
     private var socialLinksCard: some View {
         SettingsCard(title: "settings.about.card.socialLinks", spacing: 0, padding: 0) {
             SettingsUrlRowView(
-                title: "settings.about.telegramChannel.title",
-                description: "settings.about.telegramChannel.desc",
-                imageName: "telegram",
-                color: .clear,
-                cornerRadius: 30,
-                position: .first,
-                url: "https://t.me/Dynamic_Notch",
-                onRequestInternetAccess: onRequestInternetAccess
-            )
-            
-            SettingsUrlRowView(
                 title: "settings.about.github.title",
                 description: "settings.about.github.desc",
                 imageName: "gitHub",
                 color: .clear,
                 cornerRadius: 30,
-                position: .middle,
-                url: "https://github.com/jackson-storm/DynamicNotch",
-                onRequestInternetAccess: onRequestInternetAccess
-            )
-        }
-    }
-    
-    private var contactMeCard: some View {
-        SettingsCard(title: "settings.about.card.contact", spacing: 0, padding: 0) {
-            SettingsUrlRowView(
-                title: "settings.about.telegramAccount.title",
-                description: "settings.about.telegramAccount.desc",
-                imageName: "telegram",
-                color: .clear,
-                cornerRadius: 30,
                 position: .first,
-                url: "https://t.me/id10101101",
+                url: "https://github.com/lingmulongtai/FadeNotch",
                 onRequestInternetAccess: onRequestInternetAccess
             )
             
             SettingsUrlRowView(
-                title: "settings.about.email.title",
-                description: "settings.about.email.desc",
-                imageName: "email",
+                title: "settings.about.original.title",
+                description: "settings.about.original.desc",
+                imageName: "gitHub",
                 color: .clear,
                 cornerRadius: 30,
                 position: .last,
-                url: "mailto:evgeniy.petrukovich@icloud.com?subject=A%20question%20about%20DynamicNotch",
+                url: "https://github.com/jackson-storm/DynamicNotch",
                 onRequestInternetAccess: onRequestInternetAccess
             )
         }
