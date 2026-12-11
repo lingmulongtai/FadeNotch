@@ -32,11 +32,15 @@ struct MediaRemoteAdapterResources {
             }
         }
 
+        #if DEBUG
         return makeResources(
             scriptDirectoryURL: sourceResourceDirectoryURL,
             frameworkDirectoryURL: sourceResourceDirectoryURL,
             fileManager: fileManager
         )
+        #else
+        return nil
+        #endif
     }
 
     func invocationArguments(for commandArguments: [String]) -> [String] {
@@ -57,6 +61,7 @@ struct MediaRemoteAdapterResources {
 private extension MediaRemoteAdapterResources {
     static let resourceDirectoryName = "MediaRemoteAdapter"
 
+    #if DEBUG
     static let sourceResourceDirectoryURL: URL = {
         URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
@@ -66,6 +71,7 @@ private extension MediaRemoteAdapterResources {
             .appendingPathComponent("Resources")
             .appendingPathComponent(resourceDirectoryName)
     }()
+    #endif
 
     static func makeResources(
         scriptDirectoryURL: URL,
