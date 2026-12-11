@@ -56,7 +56,9 @@ final class ScreenshotMonitorService {
         fileWatcherTimer?.invalidate()
         fileWatcherTimer = nil
         
-        Self.setSystemScreenshotLocation(originalScreenshotLocation)
+        // A staging folder here was left behind by a crash or another notch app; fall back to the system default.
+        let isStaleStagingFolder = originalScreenshotLocation?.hasSuffix("/RawScreenshots") == true
+        Self.setSystemScreenshotLocation(isStaleStagingFolder ? nil : originalScreenshotLocation)
     }
     
     func rawStagingDirectoryURL() -> URL {
@@ -285,6 +287,7 @@ final class ScreenshotMonitorService {
     
     /// Configures system preference to hide or show the default floating screenshot thumbnail in the bottom-right corner of macOS.
     static func setSystemFloatingThumbnailEnabled(_ enabled: Bool) {
+        guard !AppEnvironment.isRunningUnitTests else { return }
         let key = "show-thumbnail" as CFString
         let domain = "com.apple.screencapture" as CFString
         CFPreferencesSetValue(key, enabled as CFBoolean, domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
@@ -298,6 +301,7 @@ final class ScreenshotMonitorService {
     }
     
     static func setSystemScreenshotLocation(_ path: String?) {
+        guard !AppEnvironment.isRunningUnitTests else { return }
         let key = "location" as CFString
         let domain = "com.apple.screencapture" as CFString
         if let path = path {

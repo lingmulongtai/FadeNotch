@@ -127,6 +127,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hideWindowWorkItem?.cancel()
         hideWindowWorkItem = nil
         container.externalDrivesMonitor.stopMonitoring()
+        container.screenshotViewModel.stopMonitoring()
+        ScreenshotMonitorService.setSystemFloatingThumbnailEnabled(true)
     }
 
     func applyActivationPolicy(showsDockIcon: Bool) {
