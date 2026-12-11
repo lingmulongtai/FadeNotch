@@ -56,22 +56,22 @@ struct FaceVisionOverlayView: View {
         let len = max(8, min(16, min(rect.width, rect.height) * 0.18))
         var path = Path()
 
-        // Верхний левый
+        // Top left
         path.move(to: CGPoint(x: rect.minX, y: rect.minY + len))
         path.addLine(to: CGPoint(x: rect.minX, y: rect.minY))
         path.addLine(to: CGPoint(x: rect.minX + len, y: rect.minY))
 
-        // Верхний правый
+        // Top right
         path.move(to: CGPoint(x: rect.maxX - len, y: rect.minY))
         path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
         path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + len))
 
-        // Нижний левый
+        // Bottom left
         path.move(to: CGPoint(x: rect.minX, y: rect.maxY - len))
         path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
         path.addLine(to: CGPoint(x: rect.minX + len, y: rect.maxY))
 
-        // Нижний правый
+        // Bottom right
         path.move(to: CGPoint(x: rect.maxX - len, y: rect.maxY))
         path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
         path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - len))

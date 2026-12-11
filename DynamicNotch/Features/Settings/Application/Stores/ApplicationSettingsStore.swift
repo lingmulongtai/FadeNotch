@@ -419,7 +419,7 @@ final class ApplicationSettingsStore: SettingsStoreBase, NotchSettingsProviding 
                 try instance.unregister()
             }
         } catch {
-            print("Ошибка для \(instance.description): \(error)")
+            print("Launch at login failed for \(instance.description): \(error)")
         }
     }
 

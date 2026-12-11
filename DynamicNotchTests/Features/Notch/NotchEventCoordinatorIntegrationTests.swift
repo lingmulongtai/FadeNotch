@@ -688,7 +688,7 @@ final class NotchEventCoordinatorIntegrationTests: XCTestCase {
         let context = makeContext()
 
         await MainActor.run {
-            context.settingsViewModel.application.appLanguage = .russian
+            context.settingsViewModel.application.appLanguage = .japanese
         }
 
         await assertEventually {

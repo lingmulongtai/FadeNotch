@@ -285,7 +285,7 @@ struct FaceIDSettingsView: View {
         if settings.isEnrolled && !settings.enrolledDateString.isEmpty {
             return LocalizedStringKey(applicationSettings.appLanguage.locale.dnFormat(
                 "settings.faceid.status.enrolled.date",
-                fallback: "Настроено: %@ • Защищено связкой ключей",
+                fallback: "Set up: %@ • Protected by Keychain",
                 settings.enrolledDateString
             ))
         } else if settings.isEnrolled {

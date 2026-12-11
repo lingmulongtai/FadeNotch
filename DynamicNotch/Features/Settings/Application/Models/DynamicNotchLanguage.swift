@@ -4,14 +4,13 @@ import SwiftUI
 enum DynamicNotchLanguage: String, CaseIterable, Identifiable {
     case system
     case english = "en"
-    case russian = "ru"
+    case japanese = "ja"
     case spanish = "es"
     case simplifiedChinese = "zh-Hans"
     case turkish = "tr"
     case german = "de"
     case french = "fr"
     case portuguese = "pt"
-    case japanese = "ja"
     case korean = "ko"
     case italian = "it"
     case polish = "pl"
@@ -20,6 +19,7 @@ enum DynamicNotchLanguage: String, CaseIterable, Identifiable {
     case dutch = "nl"
     case traditionalChinese = "zh-Hant"
     case ukrainian = "uk"
+    case russian = "ru"
     case swedish = "sv"
     case czech = "cs"
     case arabic = "ar"
@@ -587,11 +587,12 @@ enum DynamicNotchLanguage: String, CaseIterable, Identifiable {
 
     static let notchLanguages: [DynamicNotchLanguage] = [
         .english,
-        .russian,
+        .japanese,
         .german,
         .spanish,
         .french,
-        .simplifiedChinese
+        .simplifiedChinese,
+        .russian
     ]
 
     var effectiveNotchLanguage: DynamicNotchLanguage {
@@ -599,15 +600,16 @@ enum DynamicNotchLanguage: String, CaseIterable, Identifiable {
         case .system:
             for preferred in Locale.preferredLanguages {
                 let code = preferred.lowercased()
-                if code.starts(with: "ru") { return .russian }
+                if code.starts(with: "ja") { return .japanese }
                 if code.starts(with: "de") { return .german }
                 if code.starts(with: "es") { return .spanish }
                 if code.starts(with: "fr") { return .french }
                 if code.starts(with: "zh-hans") || code.starts(with: "zh-cn") { return .simplifiedChinese }
+                if code.starts(with: "ru") { return .russian }
                 if code.starts(with: "en") { return .english }
             }
             return .english
-        case .english, .russian, .german, .spanish, .french, .simplifiedChinese:
+        case .english, .japanese, .german, .spanish, .french, .simplifiedChinese, .russian:
             return self
         default:
             return .english
