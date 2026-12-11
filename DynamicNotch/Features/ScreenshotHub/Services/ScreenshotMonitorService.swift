@@ -148,7 +148,7 @@ final class ScreenshotMonitorService {
             let filename = url.lastPathComponent
             let lower = filename.lowercased()
             
-            if lower.hasSuffix(".mov") || lower.hasSuffix(".mp4") || lower.contains("screen recording") || lower.contains("запись экрана") {
+            if lower.hasSuffix(".mov") || lower.hasSuffix(".mp4") || lower.contains("screen recording") || lower.contains("画面収録") || lower.contains("запись экрана") {
                 guard let resourceValues = try? url.resourceValues(forKeys: [.isRegularFileKey]),
                       resourceValues.isRegularFile == true else { continue }
                 
@@ -181,7 +181,7 @@ final class ScreenshotMonitorService {
                 continue
             }
             
-            if lower.contains("screenshot") || lower.contains("скриншот") || lower.hasSuffix(".png") || lower.hasSuffix(".jpg") {
+            if lower.contains("screenshot") || lower.contains("スクリーンショット") || lower.contains("скриншот") || lower.hasSuffix(".png") || lower.hasSuffix(".jpg") {
                 imageCandidates.append(url)
             }
         }
@@ -231,7 +231,7 @@ final class ScreenshotMonitorService {
 
             let filename = url.lastPathComponent
             let lower = filename.lowercased()
-            guard lower.hasSuffix(".mov") || lower.hasSuffix(".mp4") || lower.contains("screen recording") || lower.contains("запись экрана") else {
+            guard lower.hasSuffix(".mov") || lower.hasSuffix(".mp4") || lower.contains("screen recording") || lower.contains("画面収録") || lower.contains("запись экрана") else {
                 continue
             }
 
