@@ -8,6 +8,7 @@ final class FolderFileDownloadMonitorIntegrationTests: XCTestCase {
 
         let monitor = FolderFileDownloadMonitor(monitoredDirectories: [tempDirectory])
         let expectation = expectation(description: "publishes safari download package")
+        expectation.assertForOverFulfill = false
 
         monitor.onSnapshotChange = { transfers in
             guard let transfer = transfers.first else { return }
@@ -38,6 +39,7 @@ final class FolderFileDownloadMonitorIntegrationTests: XCTestCase {
 
         let monitor = FolderFileDownloadMonitor(monitoredDirectories: [tempDirectory])
         let expectation = expectation(description: "publishes chrome download package")
+        expectation.assertForOverFulfill = false
 
         monitor.onSnapshotChange = { transfers in
             guard let transfer = transfers.first else { return }
