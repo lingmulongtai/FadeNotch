@@ -4,11 +4,13 @@ internal import AppKit
 struct NotchInteractiveBodyView: View {
     @ObservedObject var notchViewModel: NotchViewModel
     @ObservedObject var settingsViewModel: SettingsViewModel
+    var usesGlass = true
     
     var body: some View {
         NotchSurfaceContainerView(
             notchViewModel: notchViewModel,
-            settingsViewModel: settingsViewModel
+            settingsViewModel: settingsViewModel,
+            usesGlass: usesGlass
         )
         .opacity(isVisiblyHiddenInFullscreen ? 0 : 1)
         .frame(

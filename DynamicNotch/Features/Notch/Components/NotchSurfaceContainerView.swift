@@ -3,6 +3,9 @@ import SwiftUI
 struct NotchSurfaceContainerView: View {
     @ObservedObject var notchViewModel: NotchViewModel
     @ObservedObject var settingsViewModel: SettingsViewModel
+    var usesGlass = true
+
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     
     var body: some View {
         notchSurface
@@ -31,6 +34,7 @@ struct NotchSurfaceContainerView: View {
             isDynamicIsland: isDynamicIsland,
             dynamicIslandCornerRadius: notchViewModel.dynamicIslandCornerRadius,
             strokeColor: shouldShowStroke ? visibleStrokeColor : .clear,
+            glass: glassAppearance,
             height: notchViewModel.interactiveNotchSize.height,
             baseWidth: notchViewModel.notchModel.baseWidth,
             baseHeight: notchViewModel.notchModel.baseHeight
@@ -123,6 +127,7 @@ struct NotchSurfaceContainerView: View {
                     swipeProgress: notchViewModel.easedSwipeStretchProgress,
                     swipeInteraction: notchViewModel.swipeInteraction
                 )
+                .shadow(color: .black.opacity(contentShadowOpacity), radius: contentShadowOpacity > 0 ? 3 : 0)
                 .id(notchViewModel.displayedPresentationID)
                 .transition(
                     notchViewModel.contentTransition(
@@ -157,6 +162,18 @@ struct NotchSurfaceContainerView: View {
         }
     }
     
+    private var glassAppearance: NotchGlassAppearance? {
+        usesGlass ? settingsViewModel.application.notchGlassAppearance : nil
+    }
+
+    private var contentShadowOpacity: Double {
+        guard let glassAppearance, !reduceTransparency else { return 0 }
+        return glassAppearance.contentShadow * NotchGlassAppearance.openness(
+            height: notchViewModel.interactiveNotchSize.height,
+            baseHeight: notchViewModel.notchModel.baseHeight
+        )
+    }
+
     private var shouldApplyPressScale: Bool {
         notchViewModel.shouldApplyPressScale
     }

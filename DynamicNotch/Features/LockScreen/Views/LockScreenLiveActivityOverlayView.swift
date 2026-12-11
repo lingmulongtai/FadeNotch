@@ -15,7 +15,9 @@ struct LockScreenNotchOverlayView: View {
     var body: some View {
         NotchInteractiveBodyView(
             notchViewModel: notchViewModel,
-            settingsViewModel: settingsViewModel
+            settingsViewModel: settingsViewModel,
+            // The lock screen panel never reports itself as key, and glass only stays clear in a key window.
+            usesGlass: false
         )
         .environment(\.notchScale, notchViewModel.notchModel.scale)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
