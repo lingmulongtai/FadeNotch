@@ -324,7 +324,7 @@ final class FileTrayViewModel: ObservableObject {
 private enum FileTrayStorage {
     static var rootURL: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("DynamicNotch", isDirectory: true)
+            .appendingPathComponent("FadeNotch", isDirectory: true)
             .appendingPathComponent("FileTray", isDirectory: true)
     }
 

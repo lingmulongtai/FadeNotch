@@ -236,7 +236,7 @@ private struct ResolvedAirDropBatch {
 
     nonisolated static func make(from sourceURLs: [URL]) throws -> ResolvedAirDropBatch {
         let temporaryDirectory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("DynamicNotch")
+            .appendingPathComponent("FadeNotch")
             .appendingPathComponent("AirDrop")
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
 
